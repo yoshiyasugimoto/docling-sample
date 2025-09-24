@@ -1,15 +1,22 @@
 services:
-  docling:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: docling-app
+  easyocr:
+    build: .
+    container_name: easyocr-sample
     volumes:
-      - ./documents:/app/documents
-      - ./output:/app/output
-      - ./main.py:/app/main.py
+      - .:/app
+      - easyocr-models:/app/.EasyOCR
     environment:
       - PYTHONUNBUFFERED=1
-    stdin_open: true
-    tty: true
+    command: python easyocr_sample.py
+
+  docling:
+    build: .
+    container_name: docling-sample
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
     command: python main.py
+
+volumes:
+  easyocr-models:

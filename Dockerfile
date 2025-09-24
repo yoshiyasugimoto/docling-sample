@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y \
     libsm6 \
     libxext6 \
     libxrender-dev \
-    libgomp1 \
+    libgles2 \
     wget \
     curl \
     && rm -rf /var/lib/apt/lists/*
@@ -18,5 +18,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
+
+# EasyOCRモデルのダウンロードディレクトリを設定
+ENV EASYOCR_MODULE_PATH=/app/.EasyOCR
 
 CMD ["python", "main.py"]

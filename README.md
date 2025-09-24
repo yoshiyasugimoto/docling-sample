@@ -1,6 +1,6 @@
-# Docling Docker Sample
+# Docling Document Processor
 
-DoclingをDocker環境で動作させるサンプルプロジェクトです。様々な形式の文書（PDF、Word、PowerPoint、Excel等）をMarkdownやJSON形式に変換できます。
+DoclingをDocker環境で動作させる文書処理ツールです。PDF、Word、PowerPoint、Excel等の様々な形式の文書をMarkdownやJSON形式に変換できます。OCR機能により画像内のテキストも抽出可能です。
 
 ## 概要
 
@@ -103,19 +103,21 @@ python main.py
 1. **自動文書検出**: `documents/`フォルダ内の対応形式のファイルを自動検出
 2. **複数形式対応**: PDF、DOCX、PPTX、XLSX、HTML、TXT、MDファイルに対応
 3. **複数出力形式**: MarkdownとJSON形式で出力
-4. **URL対応**: Web上の文書も処理可能
+4. **URL対応**: Web上の文書も処理可能（ArXiv論文等）
 5. **バッチ処理**: 複数ファイルを一度に処理
+6. **OCRサポート**: 画像やスキャンされた文書からのテキスト抽出
 
-### カスタマイズ方法
+### コマンドラインオプション
 
-main.pyを編集して機能をカスタマイズできます：
+```bash
+# OCRを有効にして実行
+python main.py --ocr
 
-```python
-# OCRを有効にする場合（main.py内）
-pipeline_options.do_ocr = True  # デフォルトはFalse
+# カスタムディレクトリを指定
+python main.py --documents-dir ./my-docs --output-dir ./results
 
-# テーブル構造認識の精度設定
-pipeline_options.table_structure_options.mode = TableFormerMode.ACCURATE  # または FAST
+# Docker環境でOCRを有効にして実行
+docker compose run --rm docling python main.py --ocr
 ```
 
 ## サポートファイル形式
@@ -167,7 +169,17 @@ docker compose run --rm docling
 
 ### 例3: URLから直接変換
 
-main.pyはURLからの文書取得もサポートしています。documentsフォルダが空の場合、自動的にサンプルURLから文書を取得して処理します。
+main.pyはURLからの文書取得もサポートしています。documentsフォルダが空の場合、自動的にArXivからサンプル論文を取得して処理します。
+
+### 例4: OCRを使用した画像付き文書の処理
+
+```bash
+# OCR機能を有効にして実行
+docker compose run --rm docling python main.py --ocr
+
+# ローカル環境の場合
+python main.py --ocr
+```
 
 ## トラブルシューティング
 
@@ -198,8 +210,7 @@ compose.ymlで環境変数を設定できます：
 ```yaml
 environment:
   - PYTHONUNBUFFERED=1
-  - DOCLING_OCR_ENABLED=true
-  - DOCLING_OUTPUT_FORMAT=markdown
+  - DOCLING_USE_OCR=true  # OCRを常に有効化
 ```
 
 ### ボリュームマウント
