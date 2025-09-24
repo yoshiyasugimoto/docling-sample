@@ -1,0 +1,15 @@
+services:
+  docling:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docling-app
+    volumes:
+      - ./documents:/app/documents
+      - ./output:/app/output
+      - ./main.py:/app/main.py
+    environment:
+      - PYTHONUNBUFFERED=1
+    stdin_open: true
+    tty: true
+    command: python main.py
